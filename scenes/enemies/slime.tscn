@@ -1,0 +1,77 @@
+[gd_scene load_steps=5 format=3 uid="uid://slime001"]
+
+[ext_resource type="Script" path="res://scenes/enemies/slime.gd" id="1_slime"]
+
+[sub_resource type="RectangleShape2D" id="col_shape"]
+size = Vector2(28, 28)
+
+[sub_resource type="RectangleShape2D" id="hitbox_shape"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="hurtbox_shape"]
+size = Vector2(28, 28)
+
+[node name="Slime" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_slime")
+
+[node name="Sprite2D" type="Node2D" parent="."]
+position = Vector2(0, -14)
+
+[node name="Body" type="ColorRect" parent="Sprite2D"]
+offset_left = -16.0
+offset_top = -10.0
+offset_right = 16.0
+offset_bottom = 14.0
+color = Color(0.2, 0.8, 0.2, 1)
+
+[node name="EyeL" type="ColorRect" parent="Sprite2D"]
+offset_left = -10.0
+offset_top = -6.0
+offset_right = -4.0
+offset_bottom = 0.0
+color = Color(1, 1, 1, 1)
+
+[node name="EyeR" type="ColorRect" parent="Sprite2D"]
+offset_left = 4.0
+offset_top = -6.0
+offset_right = 10.0
+offset_bottom = 0.0
+color = Color(1, 1, 1, 1)
+
+[node name="PupilL" type="ColorRect" parent="Sprite2D"]
+offset_left = -8.0
+offset_top = -4.0
+offset_right = -5.0
+offset_bottom = -1.0
+color = Color(0, 0, 0, 1)
+
+[node name="PupilR" type="ColorRect" parent="Sprite2D"]
+offset_left = 5.0
+offset_top = -4.0
+offset_right = 8.0
+offset_bottom = -1.0
+color = Color(0, 0, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -14)
+shape = SubResource("col_shape")
+
+[node name="HitBox" type="Area2D" parent="."]
+position = Vector2(0, -14)
+collision_layer = 4
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
+shape = SubResource("hitbox_shape")
+
+[node name="EdgeDetector" type="RayCast2D" parent="."]
+position = Vector2(-18, 0)
+target_position = Vector2(0, 20)
+
+[node name="WallDetector" type="RayCast2D" parent="."]
+position = Vector2(-18, -14)
+target_position = Vector2(-5, 0)
+
+[connection signal="area_entered" from="HitBox" to="." method="_on_hit_box_area_entered"]
