@@ -8,6 +8,9 @@ export/
 *.exe
 *.pck
 
+# IDE
+.vscode/
+
 # OS
 Thumbs.db
 .DS_Store
