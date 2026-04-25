@@ -21,6 +21,7 @@ func _on_health_changed(new_health: int) -> void:
 	for i in range(3 - new_health):
 		hearts += "[ ]"
 	health_label.text = "HP: " + hearts
+	
 
 func _on_score_changed(new_score: int) -> void:
 	score_label.text = "SCORE: " + str(new_score)
